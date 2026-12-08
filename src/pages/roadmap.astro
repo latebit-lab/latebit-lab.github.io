@@ -6,7 +6,17 @@ import Roadmap from '../components/Roadmap.astro';
   <div class="wrap narrow">
     <p class="kicker" style="margin-top:56px">Roadmap</p>
     <h1>From proof of concept<br /><span class="accent">to a tracker under your deck.</span></h1>
-    <Roadmap />
+    <div class="rm-wrap">
+      <div class="rm-list"><Roadmap /></div>
+      <video class="rm-video media" src="/media/roadmap.mp4" poster="/media/roadmap.jpg" controls playsinline preload="metadata"
+        aria-label="IMPO roadmap video: from SkateSense and the IMPO proof of concept to the tracker, more riders, IMPO 1.0 and a mobile app"></video>
+    </div>
   </div>
 </Base>
-<style>.narrow { max-width: 760px; }</style>
+<style>
+  .narrow { max-width: 860px; }
+  .rm-wrap { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; margin-top: 12px; }
+  .rm-list { flex: 1 1 320px; }
+  .rm-video { flex: 0 0 300px; width: 300px; aspect-ratio: 9 / 16; display: block; }
+  @media (max-width: 700px) { .rm-video { flex-basis: 100%; width: 100%; max-width: 360px; margin: 0 auto; } }
+</style>
