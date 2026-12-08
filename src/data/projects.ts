@@ -33,6 +33,7 @@ export const PROJECTS = [
     kind: 'Device',
     summary: 'A small tracker under your deck that runs IMPO and tells you which trick you just landed.',
     image: '/media/impo-tracker-pcb.jpg',
+    video: '/media/impo-tracker-pcb.mp4',
   },
 ];
 
