@@ -24,6 +24,7 @@ export const PROJECTS = [
     kind: 'AI model',
     summary: 'On-device skateboard trick recognition model. The Proof of Concept already runs on the board.',
     image: '/media/impo-network.jpg',
+    video: '/media/impo-network.mp4',
   },
   {
     slug: 'impo-tracker',

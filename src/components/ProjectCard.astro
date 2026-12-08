@@ -1,11 +1,13 @@
 ---
 import StatusBadge from './StatusBadge.astro';
 import type { Status } from '../data/projects';
-interface Props { slug: string; name: string; kind: string; status: Status; summary: string; image: string }
-const { slug, name, kind, status, summary, image } = Astro.props;
+interface Props { slug: string; name: string; kind: string; status: Status; summary: string; image: string; video?: string }
+const { slug, name, kind, status, summary, image, video } = Astro.props;
 ---
 <a class="card" href={`/${slug}`}>
-  <div class="img"><img src={image} alt="" /></div>
+  <div class="img">{video
+    ? <video src={video} poster={image} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    : <img src={image} alt="" />}</div>
   <div class="body">
     <div class="row"><span class="kicker">{kind}</span><StatusBadge status={status} /></div>
     <h3>{name}</h3>
@@ -18,7 +20,7 @@ const { slug, name, kind, status, summary, image } = Astro.props;
           overflow: hidden; color: var(--text); transition: transform .15s, border-color .15s; }
   .card:hover { text-decoration: none; transform: translateY(-3px); border-color: var(--accent); }
   .img { aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
-  .img img { width: 100%; height: 100%; object-fit: cover; }
+  .img img, .img video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .body { padding: 18px 20px 6px; }
   .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5em; }
   h3 { margin-bottom: .3em; }

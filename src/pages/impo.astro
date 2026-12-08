@@ -29,12 +29,20 @@ import { SITE } from '../data/site';
     </div>
   </div>
 
+  <h2>Inside the model</h2>
+  <figure class="net">
+    <video class="media" src="/media/impo-network.mp4" poster="/media/impo-network.jpg" autoplay muted loop playsinline preload="metadata"
+      aria-label="Edge Impulse training IMPO: a small neural network with 78 inputs, two dense layers of 20 and 10 neurons and 5 output classes, 85 % validation accuracy"></video>
+    <figcaption>Training the PoC in Edge Impulse: 78 features in, two dense layers (20 and 10 neurons), 5 tricks out. 85 % accuracy on the validation set.</figcaption>
+  </figure>
+
   <h2>Why on the board?</h2>
   <p class="prose muted">So you don't need a second device connected all the time. You ride, the board recognizes the trick
     by itself. As far as I can find, nobody has shipped a trained, fully open-source trick model that runs on the board yet.</p>
 </Project>
 
 <style>
+  .net video { width: 100%; display: block; }
   .split { align-items: start; margin-top: 28px; }
   .tag { font-size: .7rem; font-weight: 800; text-transform: uppercase; padding: .2em .6em; border-radius: 999px; vertical-align: middle; margin-left: .4em; }
   .tag.done { background: var(--done); }
