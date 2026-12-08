@@ -27,7 +27,11 @@ import { SITE } from '../data/site';
     <div class="grid grid-2 two">
       <section>
         <h2>Roadmap</h2>
-        <Roadmap />
+        <div class="rm-wrap">
+          <div class="rm-list"><Roadmap /></div>
+          <video class="rm-video media" src="/media/roadmap.mp4" poster="/media/roadmap.jpg" controls playsinline preload="none"
+            aria-label="IMPO roadmap video: from SkateSense and the IMPO proof of concept to the tracker, more riders, IMPO 1.0 and a mobile app"></video>
+        </div>
       </section>
       <section>
         <h2>Latest updates</h2>
@@ -54,6 +58,10 @@ import { SITE } from '../data/site';
   .hero { padding: 80px 0 40px; background: radial-gradient(ellipse at 80% 0%, rgba(224,149,90,.18), transparent 60%); }
   .lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 1em 0 1.6em; }
   .two { align-items: start; }
+  .rm-wrap { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
+  .rm-list { flex: 1 1 260px; }
+  .rm-video { flex: 0 0 220px; width: 220px; aspect-ratio: 9 / 16; display: block; }
+  @media (max-width: 560px) { .rm-video { flex-basis: 100%; width: 100%; max-width: 340px; margin: 0 auto; } }
   .about { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
   .about img { border-radius: 16px; width: 200px; height: 200px; object-fit: cover; }
   .about div { flex: 1 1 320px; }
