@@ -30,11 +30,18 @@ import { SITE } from '../data/site';
   </div>
 
   <h2>Inside the model</h2>
-  <figure class="net">
-    <video class="media" src="/media/impo-network.mp4" poster="/media/impo-network.jpg" autoplay muted loop playsinline preload="metadata"
-      aria-label="Edge Impulse training IMPO: a small neural network with 78 inputs, two dense layers of 20 and 10 neurons and 5 output classes, 85 % validation accuracy"></video>
-    <figcaption>Training the PoC in Edge Impulse: 78 features in, two dense layers (20 and 10 neurons), 5 tricks out. 85 % accuracy on the validation set.</figcaption>
-  </figure>
+  <div class="grid grid-2 net">
+    <figure>
+      <video class="media" src="/media/impo-features.mp4" poster="/media/impo-features.jpg" autoplay muted loop playsinline preload="metadata"
+        aria-label="Edge Impulse feature explorer: every recorded trick is a dot, and each trick type forms its own separate cluster"></video>
+      <figcaption><strong>Feature explorer:</strong> every dot is one recorded trick. Each trick lands in its own cluster, so the model has something clear to learn.</figcaption>
+    </figure>
+    <figure>
+      <video class="media" src="/media/impo-network.mp4" poster="/media/impo-network.jpg" autoplay muted loop playsinline preload="metadata"
+        aria-label="Edge Impulse training IMPO: a small neural network with 78 inputs, two dense layers of 20 and 10 neurons and 5 output classes, 85 % validation accuracy"></video>
+      <figcaption><strong>Training:</strong> 78 features in, two dense layers (20 and 10 neurons), 5 tricks out. 85 % accuracy on the validation set.</figcaption>
+    </figure>
+  </div>
 
   <h2>Why on the board?</h2>
   <p class="prose muted">So you don't need a second device connected all the time. You ride, the board recognizes the trick
