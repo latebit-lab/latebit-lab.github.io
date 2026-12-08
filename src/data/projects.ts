@@ -23,7 +23,7 @@ export const PROJECTS = [
     status: 'in-progress' as Status,
     kind: 'AI model',
     summary: 'On-device skateboard trick recognition model. The Proof of Concept already runs on the board.',
-    image: '/media/impo-detected.jpg',
+    image: '/media/impo-network.jpg',
   },
   {
     slug: 'impo-tracker',
