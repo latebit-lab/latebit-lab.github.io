@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props { title?: string; description?: string; image?: string }
+const { title, description = SITE.description, image = '/media/varial-night.jpg' } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const nav = [
+  ['/skatesense', 'SkateSense'],
+  ['/impo', 'IMPO'],
+  ['/impo-tracker', 'IMPO Tracker'],
+  ['/roadmap', 'Roadmap'],
+  ['/log', 'Log'],
+];
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="logo" href="/">latebit<span class="accent">.lab</span></a>
+        <nav>
+          {nav.map(([href, label]) => (
+            <a href={href} class={path.startsWith(href) ? 'on' : ''}>{label}</a>
+          ))}
+          <a class="cta" href="/contribute">Help train IMPO</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <strong>latebit<span class="accent">.lab</span></strong>
+          <p class="muted">Doing it for fun. Everything open source where possible.</p>
+        </div>
+        <ul class="clean links">
+          <li><a href={SITE.links.github}>GitHub</a></li>
+          <li><a href={SITE.links.instagram}>Instagram</a></li>
+          <li><a href={SITE.links.youtube}>YouTube</a></li>
+          <li><a href={SITE.links.edgeImpulse}>Edge Impulse</a></li>
+          {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(15,17,21,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+  .logo { font-weight: 800; font-size: 1.25rem; color: var(--text); }
+  .logo:hover { text-decoration: none; }
+  nav { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: center; padding: 8px 0; }
+  nav a { color: var(--muted); font-weight: 600; font-size: .95rem; }
+  nav a.on, nav a:hover { color: var(--text); text-decoration: none; }
+  nav a.cta { color: #111; background: var(--accent); padding: .35em .8em; border-radius: 10px; }
+  main { padding-bottom: 60px; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; }
+  .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .links { display: flex; gap: 18px; flex-wrap: wrap; }
+</style>

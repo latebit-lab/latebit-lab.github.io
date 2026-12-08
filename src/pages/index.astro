@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Roadmap from '../components/Roadmap.astro';
+import LogList from '../components/LogList.astro';
+import { PROJECTS } from '../data/projects';
+import { SITE } from '../data/site';
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">latebit.lab</p>
+      <h1>An AI that knows your tricks,<br /><span class="accent">right on the board.</span></h1>
+      <p class="lead">I'm building open-source tools and an on-device AI model that recognizes skateboard tricks
+        from motion data. Filmed step by step. Doing it for fun.</p>
+      <a class="btn" href="/impo">Meet IMPO</a>
+      <a class="btn ghost" href={SITE.links.skatesense}>SkateSense on GitHub</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="grid grid-3">
+      {PROJECTS.map((p) => <ProjectCard {...p} />)}
+    </div>
+
+    <div class="grid grid-2 two">
+      <section>
+        <h2>Roadmap</h2>
+        <Roadmap />
+      </section>
+      <section>
+        <h2>Latest updates</h2>
+        <LogList limit={4} />
+        <p><a href="/log">All updates →</a></p>
+      </section>
+    </div>
+
+    <h2>About</h2>
+    <div class="about panel">
+      <img src="/media/portrait.jpg" alt="The person behind latebit.lab, with a skateboard and a laptop" width="220" height="220" />
+      <div>
+        <p>Hi! I'm a skater and an embedded developer. latebit.lab is where I mix the two: sensors under the deck,
+          TinyML on a microcontroller, and a lot of tricks recorded for the dataset.</p>
+        <p>Everything is built in the open. Follow along on{' '}
+          <a href={SITE.links.instagram}>Instagram</a> and <a href={SITE.links.youtube}>YouTube</a>,
+          or <a href="/contribute">help train IMPO</a> by recording your own tricks.</p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .hero { padding: 80px 0 40px; background: radial-gradient(ellipse at 80% 0%, rgba(224,149,90,.18), transparent 60%); }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 1em 0 1.6em; }
+  .two { align-items: start; }
+  .about { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
+  .about img { border-radius: 16px; width: 200px; height: 200px; object-fit: cover; }
+  .about div { flex: 1 1 320px; }
+</style>

@@ -1,0 +1,29 @@
+---
+import Base from './Base.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import LogList from '../components/LogList.astro';
+import { PROJECTS } from '../data/projects';
+
+interface Props { slug: string; lead: string }
+const { slug, lead } = Astro.props;
+const p = PROJECTS.find((x) => x.slug === slug)!;
+---
+<Base title={p.name} description={p.summary} image={p.image}>
+  <div class="wrap">
+    <header class="ph">
+      <div class="row"><span class="kicker">{p.kind}</span><StatusBadge status={p.status} /></div>
+      <h1>{p.name}</h1>
+      <p class="lead">{lead}</p>
+      <slot name="actions" />
+    </header>
+    <slot />
+    <h2>Updates</h2>
+    <LogList project={p.name} />
+  </div>
+</Base>
+
+<style>
+  .ph { padding: 56px 0 10px; }
+  .row { display: flex; gap: 12px; align-items: center; }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 720px; }
+</style>

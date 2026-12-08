@@ -1,0 +1,32 @@
+---
+import StatusBadge from './StatusBadge.astro';
+import { ROADMAP } from '../data/projects';
+---
+<ol class="rm">
+  {ROADMAP.map((s, i) => (
+    <li class={s.status}>
+      <span class="dot">{s.status === 'done' ? '✓' : i + 1}</span>
+      <div class="txt">
+        <div class="head">
+          {s.href ? <a href={s.href}><strong>{s.name}</strong></a> : <strong>{s.name}</strong>}
+          <StatusBadge status={s.status} />
+        </div>
+        <span class="muted">{s.detail}</span>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .rm { list-style: none; padding: 0; margin: 0; position: relative; }
+  .rm::before { content: ''; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 2px; background: var(--line); }
+  li { display: flex; gap: 18px; align-items: flex-start; padding: 12px 0; position: relative; }
+  .dot { flex: 0 0 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800;
+         background: var(--panel); border: 2px solid var(--planned); color: var(--muted); z-index: 1; }
+  .done .dot { background: var(--done); border-color: var(--done); color: #fff; }
+  .in-progress .dot { border-color: var(--progress); color: var(--progress); }
+  .next .dot { border-color: var(--next); color: var(--next); }
+  .head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .head a { color: var(--text); }
+  .txt { padding-top: 6px; }
+</style>

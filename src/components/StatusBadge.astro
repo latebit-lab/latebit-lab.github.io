@@ -1,0 +1,15 @@
+---
+import { STATUS_LABEL, type Status } from '../data/projects';
+interface Props { status: Status }
+const { status } = Astro.props;
+---
+<span class={`badge ${status}`}>{STATUS_LABEL[status]}</span>
+
+<style>
+  .badge { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+           padding: .25em .7em; border-radius: 999px; color: #fff; white-space: nowrap; }
+  .done { background: var(--done); }
+  .in-progress { background: var(--progress); color: #111; }
+  .next { background: var(--next); }
+  .planned { background: var(--planned); }
+</style>

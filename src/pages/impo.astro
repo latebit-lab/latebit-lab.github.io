@@ -1,0 +1,43 @@
+---
+import Project from '../layouts/Project.astro';
+import { SITE } from '../data/site';
+---
+<Project slug="impo" lead="IMPO is my AI model that recognizes skateboard tricks right on the board, from accelerometer and gyroscope data only. No camera, no phone in the loop.">
+  <Fragment slot="actions">
+    <a class="btn" href={SITE.links.edgeImpulse}>Model on Edge Impulse</a>
+    <a class="btn ghost" href="/contribute">Help train IMPO</a>
+  </Fragment>
+
+  <div class="grid grid-2 split">
+    <figure>
+      <img class="media" src="/media/impo-detected.jpg" alt="The SkateSense dashboard showing IMPO's result: Varial kickflip, 100 % confidence" />
+      <figcaption>IMPO PoC calling a varial kickflip on the street, live on the board.</figcaption>
+    </figure>
+    <div>
+      <h3>IMPO Proof of Concept <span class="tag done">Done</span></h3>
+      <ul>
+        <li>Runs on-device on the ESP32 under the deck.</li>
+        <li>Trained in Edge Impulse on 121 labelled tricks recorded with <a href="/skatesense">SkateSense</a>.</li>
+        <li>Tricks: hospital flip, impossible, kickflip, ollie, varial kickflip.</li>
+      </ul>
+      <h3>IMPO 1.0 <span class="tag planned">Planned</span></h3>
+      <ul>
+        <li>20+ tricks.</li>
+        <li>Tested on many riders, not just me.</li>
+        <li>Will power the <a href="/impo-tracker">IMPO Tracker</a>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Why on the board?</h2>
+  <p class="prose muted">So you don't need a second device connected all the time. You ride, the board recognizes the trick
+    by itself. As far as I can find, nobody has shipped a trained, fully open-source trick model that runs on the board yet.</p>
+</Project>
+
+<style>
+  .split { align-items: start; margin-top: 28px; }
+  .tag { font-size: .7rem; font-weight: 800; text-transform: uppercase; padding: .2em .6em; border-radius: 999px; vertical-align: middle; margin-left: .4em; }
+  .tag.done { background: var(--done); }
+  .tag.planned { background: var(--planned); }
+  ul { padding-left: 1.2em; color: var(--muted); }
+</style>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Help train IMPO" description="Record your own skate tricks with SkateSense and help IMPO learn to recognize more riders.">
+  <div class="wrap prose">
+    <p class="kicker" style="margin-top:56px">Join</p>
+    <h1>Help train <span class="accent">IMPO</span></h1>
+    <p class="lead muted">IMPO has learned my tricks. To work for everyone, it needs tricks from many riders:
+      different styles, stances, boards and spots.</p>
+
+    <h2>How to help</h2>
+    <ol>
+      <li>Build a SkateSense board: an ESP32 and an MPU6050. Everything is in the
+        <a href={`${SITE.links.skatesense}#hardware`}>README</a>.</li>
+      <li>Record your tricks and label them: clean, sketchy or fail.</li>
+      <li>Export the dataset and send it over.</li>
+    </ol>
+    <p>No hardware yet? Get in touch anyway. Just say which tricks you can do.</p>
+
+    <a class="btn" href={SITE.links.instagram}>DM on Instagram</a>
+    {SITE.email && <a class="btn ghost" href={`mailto:${SITE.email}`}>Email</a>}
+  </div>
+</Base>
+<style>.lead { font-size: 1.15rem; } ol { color: var(--muted); padding-left: 1.2em; } ol li { margin-bottom: .5em; }</style>

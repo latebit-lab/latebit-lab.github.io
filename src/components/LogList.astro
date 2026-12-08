@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+interface Props { project?: string; limit?: number }
+const { project, limit } = Astro.props;
+let posts = (await getCollection('log', ({ data }) => !data.draft && (!project || data.project === project)))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+if (limit) posts = posts.slice(0, limit);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+{posts.length === 0 ? <p class="muted">No updates yet.</p> : (
+  <ul class="clean list">
+    {posts.map((p) => (
+      <li>
+        <a href={`/log/${p.id}`}>
+          <span class="meta"><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time> · {p.data.project}</span>
+          <strong>{p.data.title}</strong>
+          <span class="muted">{p.data.summary}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .list li a { display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--text); }
+  .list li a:hover { text-decoration: none; }
+  .list li a:hover strong { color: var(--accent); }
+  .meta { color: var(--accent); font-size: .85rem; font-weight: 700; }
+</style>

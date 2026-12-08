@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# materialy zrodlowe (kopie sa w public/media i src/data/site.ts)
+Skateboarder_with_Laptop_Portrait_1_optimized_1000.png
+socials

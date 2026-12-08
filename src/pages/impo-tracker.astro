@@ -1,0 +1,25 @@
+---
+import Project from '../layouts/Project.astro';
+---
+<Project slug="impo-tracker" lead="A small tracker under your deck that runs IMPO and tells you which trick you just landed. Work in progress: I'm designing the hardware now.">
+  <div class="grid grid-2 split">
+    <figure>
+      <img class="media" src="/media/impo-tracker-pcb.jpg" alt="3D render of the IMPO Tracker rev A circuit board in KiCad" />
+      <figcaption>IMPO Tracker rev A: custom PCB with room for a LiPo cell, designed in KiCad.</figcaption>
+    </figure>
+    <div>
+      <h3>Plan</h3>
+      <ul>
+        <li><strong>v0.1 hardware:</strong> custom PCB. <span class="accent">In progress.</span></li>
+        <li><strong>Firmware:</strong> IMPO running on the tracker.</li>
+        <li><strong>Mobile app</strong> for the IMPO Tracker. Planned, no name yet.</li>
+      </ul>
+      <p class="muted">Updates land in the log below as the hardware comes together.</p>
+    </div>
+  </div>
+</Project>
+
+<style>
+  .split { align-items: start; margin-top: 28px; }
+  ul { padding-left: 1.2em; color: var(--muted); }
+</style>
