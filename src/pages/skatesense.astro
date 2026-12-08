@@ -7,6 +7,10 @@ const gifs = [
   ['dataset-replay.gif', 'Dataset', 'Every sample with a 3D replay of the board.'],
   ['compare.gif', 'Compare', 'Two attempts side by side.'],
 ];
+const videos = [
+  ['varial-detected', 'On the street', 'A varial kickflip landed at night, recognized on the board.'],
+  ['varialandimpodetect', 'Trick and result', 'The trick on top, the detection on the laptop below.'],
+];
 ---
 <Project slug="skatesense" lead="An open-source tool for building skateboard trick datasets and testing trick recognition models on the board. I built it to train and test IMPO, and you can use it for your own TinyML projects too.">
   <Fragment slot="actions">
@@ -23,6 +27,14 @@ const gifs = [
       </figure>
     ))}
   </div>
+  <div class="grid grid-2 videos">
+    {videos.map(([f, t, d]) => (
+      <figure>
+        <video class="media" src={`/media/${f}.mp4`} poster={`/media/${f}.jpg`} controls muted loop playsinline preload="none" aria-label={`${t}: ${d}`}></video>
+        <figcaption><strong>{t}:</strong> {d}</figcaption>
+      </figure>
+    ))}
+  </div>
 
   <h2>How it works</h2>
   <div class="grid grid-3">
@@ -32,3 +44,8 @@ const gifs = [
   </div>
   <p style="margin-top:1.4em" class="muted">Open source, Apache 2.0.</p>
 </Project>
+
+<style>
+  .videos { margin-top: 1.2em; }
+  .videos video { width: 100%; aspect-ratio: 9 / 16; max-height: 70vh; object-fit: contain; display: block; }
+</style>

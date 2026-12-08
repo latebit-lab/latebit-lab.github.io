@@ -15,7 +15,7 @@ export const PROJECTS = [
     status: 'done' as Status,
     kind: 'Tool',
     summary: 'Open-source tool for building skate trick datasets and testing trick recognition models on the board.',
-    image: '/media/live-3d.gif',
+    image: '/media/capture-label.gif',
   },
   {
     slug: 'impo',
