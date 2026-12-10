@@ -21,8 +21,8 @@ It's the Bluetooth Low Energy (BLE) protocol between the tracker and the app:
 ![SyncFlip in one picture](/media/syncflip-how-it-works.svg)
 
 The hardware isn't ready yet, so an ESP32 simulator speaks SyncFlip exactly like the
-real tracker will. That way the app can be built in parallel. For now I test on a
-laptop over WiFi; the final version is the mobile app over BLE.
+real tracker will. That way the app can be built in parallel. The simulator's BLE GATT
+server can already be tested with any BLE client app on a phone.
 
 SyncFlip is open source under the **GNU GPL v3**.
 
